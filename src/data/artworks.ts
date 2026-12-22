@@ -485,7 +485,6 @@ export const allArtworks: Artwork[] = [
     ],
     title: "Plongeon",
     status: "sold",
-    exhibitions: ARTY_SANAT,
     collection: "flore",
     categoryLabel: "Flore",
     description:

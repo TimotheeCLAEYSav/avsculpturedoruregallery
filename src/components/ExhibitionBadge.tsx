@@ -27,7 +27,7 @@ const ExhibitionBadge = ({ exhibitions, variant = "card", className = "" }: Exhi
         title={`Visible actuellement à la ${first.gallery} · ${first.city}`}
       >
         <Landmark size={11} className="text-primary/80 shrink-0" aria-hidden="true" />
-        <span className="whitespace-nowrap">Exposée · {first.city}</span>
+        <span className="whitespace-nowrap">{first.city}</span>
       </span>
     );
   }

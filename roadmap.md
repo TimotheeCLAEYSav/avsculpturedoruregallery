@@ -6,9 +6,8 @@
 - [x] Mark Le papillon et la pivoine as sold and verify its existing badge.
 
 # Exposition badges
-- [x] Add "Exposée · Toulouse" badge to Enigma.
-- [x] Remove "Exposée · Toulouse" badge from Le papillon et la pivoine (sold).
-- [x] Add "Exposée · Toulouse" badge to Plongeon.
+- [x] Afficher uniquement « Toulouse » sur les cartes des œuvres associées.
+- [x] Retirer la mention de lieu de Plongeon tout en conservant son badge « Vendu ».
 # Mises à jour ciblées
 - [x] Marquer Plongeon comme vendu avec le badge existant.
 - [x] Retirer uniquement le bloc FRAGMENTS #6 de l’accueil.
