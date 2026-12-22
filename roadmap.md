@@ -9,3 +9,7 @@
 - [x] Add "Exposée · Toulouse" badge to Enigma.
 - [x] Remove "Exposée · Toulouse" badge from Le papillon et la pivoine (sold).
 - [x] Add "Exposée · Toulouse" badge to Plongeon.
+# Mises à jour ciblées
+- [x] Marquer Plongeon comme vendu avec le badge existant.
+- [x] Retirer uniquement le bloc FRAGMENTS #6 de l’accueil.
+- [x] Vérifier la galerie, la fiche et l’accueil sur ordinateur et mobile.

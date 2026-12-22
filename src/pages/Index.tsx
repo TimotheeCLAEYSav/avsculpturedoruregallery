@@ -2,9 +2,8 @@ import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "react-router-dom";
-import { ArrowRight, Landmark, MapPin, CalendarDays, Star, ExternalLink } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { EXHIBITIONS, getExhibitionStatus, formatExhibitionDate, formatExhibitionDateRange } from "@/data/exhibitions";
 
 
 import sculpture1 from "@/assets/sculpture-1.jpg";
@@ -72,12 +71,6 @@ const expertiseAreas = [
 ];
 
 const Index = () => {
-  // Salon FRAGMENTS #6 — bloc d'actualité de la page d'accueil.
-  // Piloté par les dates dans src/data/exhibitions.ts : le bloc affiche
-  // « Bientôt » avant l'ouverture, « En ce moment » pendant le salon,
-  // puis disparaît automatiquement une fois l'événement terminé.
-  const fragments = EXHIBITIONS.find((ex) => ex.id === "fragments-6");
-  const fragmentsStatus = fragments ? getExhibitionStatus(fragments) : null;
   return (
     <Layout>
       <SEO
@@ -159,75 +152,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* Section actualité — salon FRAGMENTS #6 (dates dans src/data/exhibitions.ts) */}
-      {fragments && fragmentsStatus !== "ended" && (
-        <section className="py-fluid bg-secondary/40">
-          <div className="container mx-auto px-fluid">
-            <div className="max-w-3xl mx-auto text-center animate-fade-in">
-              {/* Eyebrow discret — bascule automatiquement le jour de l'ouverture */}
-              <p className="text-accent text-fluid-eyebrow tracking-[0.3em] uppercase mb-3">
-                {fragmentsStatus === "active" ? "En ce moment" : "Bientôt"}
-              </p>
-
-              {/* Ornement Art Déco */}
-              <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="w-12 h-px bg-accent" />
-                <Landmark size={16} className="text-accent" aria-hidden="true" />
-                <div className="w-12 h-px bg-accent" />
-              </div>
-
-              <h2 className="font-display text-fluid-h2 font-semibold text-foreground mb-4">
-                FRAGMENTS #6
-              </h2>
-
-              <p className="text-muted-foreground text-fluid-body mb-4">
-                J'ai le plaisir de vous annoncer ma participation à FRAGMENTS #6, le salon régional des métiers d'art organisé par la Chambre de Métiers et de l'Artisanat d'Occitanie.
-              </p>
-              <p className="text-muted-foreground text-fluid-body mb-4">
-                Pendant quatre jours, 77 artisans d'art venus des 13 départements d'Occitanie vous invitent à découvrir la richesse et la diversité de leurs métiers. Je serai heureuse de vous y présenter mon univers, entre sculpture et dorure sur bois, modelage et travail du plâtre. Des pièces façonnées à la main. Ce sera aussi l'occasion de vous faire découvrir mon travail autour des techniques artisanales, de la création contemporaine à la restauration du patrimoine.
-              </p>
-              <p className="text-muted-foreground text-fluid-body mb-6">
-                Merci à la CMA Occitanie de nous accueillir et de nous permettre de faire découvrir la richesse et l'excellence de nos savoir-faire.
-              </p>
-
-              {/* Lieu et dates mis en valeur */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-                <p className="inline-flex items-center gap-2 text-primary text-fluid-eyebrow tracking-[0.2em] uppercase">
-                  <MapPin size={14} className="text-accent" aria-hidden="true" />
-                  {fragments.gallery} · {fragments.city}
-                </p>
-                <p className="inline-flex items-center gap-2 text-primary text-fluid-eyebrow tracking-[0.2em] uppercase">
-                  <CalendarDays size={14} className="text-accent" aria-hidden="true" />
-                  {fragments.endDate
-                    ? formatExhibitionDateRange(fragments.startDate, fragments.endDate)
-                    : formatExhibitionDate(fragments.startDate)}
-                </p>
-              </div>
-
-              {/* Bouton vers le site officiel du salon (nouvel onglet) */}
-              <div>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-forest text-forest hover:bg-forest hover:text-primary-foreground"
-                >
-                  <a
-                    href={fragments.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2"
-                  >
-                    Découvrir le salon
-                    <ExternalLink size={18} />
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Section Expertise avec photos */}
       <section className="py-fluid bg-background">

@@ -484,6 +484,7 @@ export const allArtworks: Artwork[] = [
       { src: hokusai2, alt: "Plongeon - détail" },
     ],
     title: "Plongeon",
+    status: "sold",
     exhibitions: ARTY_SANAT,
     collection: "flore",
     categoryLabel: "Flore",
